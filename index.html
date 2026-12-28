@@ -1,36 +1,503 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>StudyArcade</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      background: #17132b;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 50px 20px;
-    }
-    h1 {
-      color: #b99aff;
-      font-size: 48px;
-    }
-    .card {
-      background: #2a2145;
-      padding: 25px;
-      margin: 15px auto;
-      border-radius: 15px;
-      max-width: 400px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyArcade | Study Smarter</title>
+<style>
+:root {
+  --bg:#10101b;
+  --panel:#1b1b2b;
+  --purple:#9065f5;
+  --pink:#e879f9;
+  --text:#f5f3ff;
+  --muted:#aaa6bf;
+  --border:#333149;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:#10101bf2;
+  z-index:10;
+}
+.logo {font-size:25px;font-weight:bold}
+.logo span {color:var(--purple)}
+nav {display:flex;gap:10px;flex-wrap:wrap}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:10px;
+  padding:11px 17px;
+  background:var(--purple);
+  color:white;
+  font-weight:bold;
+  transition:.2s;
+}
+button:hover {filter:brightness(1.17);transform:translateY(-1px)}
+nav button {background:transparent;color:var(--muted)}
+nav button.active,nav button:hover {background:var(--panel);color:white}
+main {max-width:1100px;margin:auto;padding:35px 22px}
+.hero {
+  padding:65px 35px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:linear-gradient(130deg,#282047,#19182c 65%,#25203e);
+  text-align:center;
+}
+.hero h1 {font-size:clamp(38px,7vw,65px);margin:0 0 15px}
+.hero h1 span {color:var(--purple)}
+.hero p {color:var(--muted);font-size:18px}
+.hero button {margin-top:18px;padding:14px 24px}
+.section-title {margin:42px 0 20px;font-size:25px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover {border-color:var(--purple);transform:translateY(-4px)}
+.card .emoji {font-size:34px}
+.card h3 {margin:14px 0 8px}
+.card p,.muted {color:var(--muted);line-height:1.6}
+.page {display:none}
+.page.active {display:block}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin-top:20px;
+}
+input,select {
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  background:#11111d;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:9px;
+}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.answer {
+  display:block;
+  width:100%;
+  margin:10px 0;
+  text-align:left;
+  background:#29263c;
+}
+.answer.correct {background:#176b45}
+.answer.wrong {background:#9b303d}
+.flashcard {
+  min-height:180px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#30244e,#211d38);
+  border:1px solid #62508f;
+  border-radius:17px;
+  padding:25px;
+  font-size:24px;
+  margin:20px 0;
+  cursor:pointer;
+}
+.stat {font-size:28px;font-weight:bold;color:var(--pink)}
+#timer {font-size:65px;text-align:center;margin:30px}
+footer {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  margin-top:60px;
+}
+.small {font-size:13px;color:var(--muted)}
+@media(max-width:600px) {
+  header {align-items:flex-start;gap:15px;flex-direction:column}
+  nav {width:100%}
+  nav button {padding:9px}
+  .hero {padding:45px 18px}
+}
+</style>
 </head>
 <body>
-  <h1>StudyArcade</h1>
-  <p>Study smarter. Play more.</p>
 
-  <div class="card">🧠 Flashcards</div>
-  <div class="card">🎮 Trivia Games</div>
-  <div class="card">🧮 Grade Calculator</div>
-  <div class="card">⏱️ Study Timer</div>
+<header>
+  <div class="logo">Study<span>Arcade</span> 🎮</div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('flashcards',this)">Flashcards</button>
+    <button onclick="showPage('quiz',this)">Quizzes</button>
+    <button onclick="showPage('trivia',this)">Trivia</button>
+    <button onclick="showPage('grades',this)">Grades</button>
+    <button onclick="showPage('timer',this)">Timer</button>
+  </nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Study smarter.<br><span>Play more.</span></h1>
+    <p>Your all-in-one destination for studying, learning and having fun.</p>
+    <button onclick="showPage('flashcards')">Start studying →</button>
+  </div>
+
+  <h2 class="section-title">Explore StudyArcade</h2>
+  <div class="grid">
+    <div class="card" onclick="showPage('flashcards')">
+      <div class="emoji">🧠</div>
+      <h3>Flashcards</h3>
+      <p>Create your own flashcards and test your memory.</p>
+    </div>
+    <div class="card" onclick="showPage('quiz')">
+      <div class="emoji">📝</div>
+      <h3>Quizzes</h3>
+      <p>Answer questions and see how much you know.</p>
+    </div>
+    <div class="card" onclick="showPage('trivia')">
+      <div class="emoji">🎮</div>
+      <h3>Trivia Games</h3>
+      <p>Challenge yourself with fun trivia questions.</p>
+    </div>
+    <div class="card" onclick="showPage('grades')">
+      <div class="emoji">📊</div>
+      <h3>Grade Calculator</h3>
+      <p>Calculate your average from your grades.</p>
+    </div>
+    <div class="card" onclick="showPage('timer')">
+      <div class="emoji">⏱️</div>
+      <h3>Study Timer</h3>
+      <p>Stay focused with a study countdown.</p>
+    </div>
+  </div>
+</section>
+
+<section id="flashcards" class="page">
+  <h2 class="section-title">🧠 Flashcards</h2>
+  <p class="muted">Create cards, flip them, and practice remembering.</p>
+  <div class="panel">
+    <input id="frontInput" placeholder="Question or front of card">
+    <input id="backInput" placeholder="Answer or back of card">
+    <button onclick="addCard()">+ Add flashcard</button>
+  </div>
+  <div class="panel">
+    <p id="cardCount" class="small">0 flashcards</p>
+    <div class="flashcard" onclick="flipCard()" id="flashcard">
+      Add your first flashcard!
+    </div>
+    <div class="actions">
+      <button onclick="previousCard()">← Previous</button>
+      <button onclick="flipCard()">Flip card</button>
+      <button onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="page">
+  <h2 class="section-title">📝 Knowledge Quiz</h2>
+  <div class="panel">
+    <p id="quizProgress" class="small">Question 1</p>
+    <h2 id="quizQuestion">Loading question...</h2>
+    <div id="quizAnswers"></div>
+    <p id="quizFeedback" class="muted"></p>
+    <button id="nextQuiz" onclick="nextQuestion()" style="display:none">Next question →</button>
+    <p id="quizScore"></p>
+  </div>
+</section>
+
+<section id="trivia" class="page">
+  <h2 class="section-title">🎮 Trivia Arcade</h2>
+  <p class="muted">How many questions can you get right?</p>
+  <div class="panel">
+    <p id="triviaProgress" class="small">Ready to play?</p>
+    <h2 id="triviaQuestion">Press start to begin!</h2>
+    <div id="triviaAnswers"></div>
+    <p id="triviaFeedback" class="muted"></p>
+    <button id="startTrivia" onclick="startTrivia()">Start game</button>
+    <button id="nextTrivia" onclick="nextTrivia()" style="display:none">Next →</button>
+    <h3 id="triviaScore"></h3>
+  </div>
+</section>
+
+<section id="grades" class="page">
+  <h2 class="section-title">📊 Grade Calculator</h2>
+  <p class="muted">Enter your grades to calculate your average.</p>
+  <div class="panel">
+    <input type="number" id="gradeInput" placeholder="Enter grade (0–100)" min="0" max="100">
+    <button onclick="addGrade()">+ Add grade</button>
+    <h3>Your grades</h3>
+    <div id="gradeList" class="muted">No grades added yet.</div>
+    <h2>Average: <span class="stat" id="average">--</span></h2>
+    <button onclick="clearGrades()">Clear grades</button>
+  </div>
+</section>
+
+<section id="timer" class="page">
+  <h2 class="section-title">⏱️ Study Timer</h2>
+  <div class="panel">
+    <p class="muted" style="text-align:center">Time to focus!</p>
+    <div id="timer">25:00</div>
+    <div class="actions" style="justify-content:center">
+      <button onclick="startTimer()">Start</button>
+      <button onclick="pauseTimer()">Pause</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+    <p class="small" style="text-align:center">A 25-minute focus session.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">Study<span>Arcade</span> 🎮</div>
+  <p>Study smarter. Play more.</p>
+  <p class="small">© 2026 StudyArcade. All rights reserved.</p>
+</footer>
+
+<script>
+function showPage(id,button) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='quiz' && !quizStarted) loadQuiz();
+}
+
+let cards=[];
+let cardIndex=0;
+let flipped=false;
+
+function addCard() {
+  const front=document.getElementById('frontInput').value.trim();
+  const back=document.getElementById('backInput').value.trim();
+  if(!front||!back) return alert('Enter both a question and an answer!');
+  cards.push({front,back});
+  document.getElementById('frontInput').value='';
+  document.getElementById('backInput').value='';
+  cardIndex=cards.length-1;
+  renderCard();
+}
+
+function renderCard() {
+  const el=document.getElementById('flashcard');
+  document.getElementById('cardCount').textContent=cards.length+' flashcards';
+  if(!cards.length) {el.textContent='Add your first flashcard!';return;}
+  flipped=false;
+  el.textContent=cards[cardIndex].front;
+}
+function flipCard() {
+  if(!cards.length)return;
+  flipped=!flipped;
+  document.getElementById('flashcard').textContent=flipped?cards[cardIndex].back:cards[cardIndex].front;
+}
+function nextCard() {
+  if(!cards.length)return;
+  cardIndex=(cardIndex+1)%cards.length;
+  renderCard();
+}
+function previousCard() {
+  if(!cards.length)return;
+  cardIndex=(cardIndex-1+cards.length)%cards.length;
+  renderCard();
+}
+
+const quizData=[
+  {q:'Which planet is known as the Red Planet?',a:['Venus','Mars','Jupiter','Mercury'],c:1},
+  {q:'What is 12 × 8?',a:['86','92','96','108'],c:2},
+  {q:'What is the largest ocean on Earth?',a:['Atlantic','Indian','Arctic','Pacific'],c:3},
+  {q:'Which gas do plants absorb?',a:['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],c:1},
+  {q:'How many sides does a hexagon have?',a:['Five','Six','Seven','Eight'],c:1}
+];
+let quizIndex=0,quizPoints=0,quizAnswered=false,quizStarted=false;
+
+function loadQuiz() {
+  quizStarted=true;
+  quizAnswered=false;
+  const q=quizData[quizIndex];
+  document.getElementById('quizProgress').textContent='Question '+(quizIndex+1)+' of '+quizData.length;
+  document.getElementById('quizQuestion').textContent=q.q;
+  document.getElementById('quizFeedback').textContent='';
+  document.getElementById('quizScore').textContent='';
+  document.getElementById('nextQuiz').style.display='none';
+  const box=document.getElementById('quizAnswers');
+  box.innerHTML='';
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement('button');
+    b.className='answer';
+    b.textContent=answer;
+    b.onclick=()=>answerQuiz(i);
+    box.appendChild(b);
+  });
+}
+function answerQuiz(i) {
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const q=quizData[quizIndex];
+  const buttons=document.querySelectorAll('#quizAnswers button');
+  buttons.forEach((b,n)=>{
+    b.disabled=true;
+    if(n===q.c)b.classList.add('correct');
+    if(n===i&&i!==q.c)b.classList.add('wrong');
+  });
+  if(i===q.c) {
+    quizPoints++;
+    document.getElementById('quizFeedback').textContent='Correct! Great job! 🎉';
+  } else {
+    document.getElementById('quizFeedback').textContent='Not quite! The correct answer is '+q.a[q.c]+'.';
+  }
+  document.getElementById('quizScore').textContent='Score: '+quizPoints+'/'+quizData.length;
+  document.getElementById('nextQuiz').style.display='inline-block';
+  document.getElementById('nextQuiz').textContent=quizIndex===quizData.length-1?'See results':'Next question →';
+}
+function nextQuestion() {
+  if(quizIndex===quizData.length-1) {
+    document.getElementById('quizQuestion').textContent='Quiz complete! 🎉';
+    document.getElementById('quizAnswers').innerHTML='';
+    document.getElementById('quizFeedback').textContent='You scored '+quizPoints+' out of '+quizData.length+'.';
+    document.getElementById('nextQuiz').textContent='Play again';
+    document.getElementById('nextQuiz').onclick=()=>{
+      quizIndex=0;quizPoints=0;loadQuiz();
+      document.getElementById('nextQuiz').onclick=nextQuestion;
+    };
+    return;
+  }
+  quizIndex++;
+  loadQuiz();
+}
+
+const triviaData=[
+  {q:'Which animal is the tallest in the world?',a:['Elephant','Giraffe','Ostrich','Camel'],c:1},
+  {q:'Which country invented pizza as we know it today?',a:['France','Italy','Greece','Spain'],c:1},
+  {q:'How many colors are traditionally in a rainbow?',a:['Five','Six','Seven','Eight'],c:2},
+  {q:'What is the fastest land animal?',a:['Lion','Cheetah','Horse','Leopard'],c:1},
+  {q:'Which planet has the most prominent ring system?',a:['Mars','Earth','Saturn','Venus'],c:2}
+];
+let triviaIndex=0,triviaPoints=0,triviaAnswered=false;
+
+function startTrivia() {
+  triviaIndex=0;triviaPoints=0;
+  document.getElementById('startTrivia').style.display='none';
+  loadTrivia();
+}
+function loadTrivia() {
+  triviaAnswered=false;
+  const q=triviaData[triviaIndex];
+  document.getElementById('triviaProgress').textContent='Question '+(triviaIndex+1)+' of '+triviaData.length;
+  document.getElementById('triviaQuestion').textContent=q.q;
+  document.getElementById('triviaFeedback').textContent='';
+  document.getElementById('triviaScore').textContent='Score: '+triviaPoints;
+  document.getElementById('nextTrivia').style.display='none';
+  const box=document.getElementById('triviaAnswers');
+  box.innerHTML='';
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement('button');
+    b.className='answer';
+    b.textContent=answer;
+    b.onclick=()=>answerTrivia(i);
+    box.appendChild(b);
+  });
+}
+function answerTrivia(i) {
+  if(triviaAnswered)return;
+  triviaAnswered=true;
+  const q=triviaData[triviaIndex];
+  document.querySelectorAll('#triviaAnswers button').forEach((b,n)=>{
+    b.disabled=true;
+    if(n===q.c)b.classList.add('correct');
+    if(n===i&&i!==q.c)b.classList.add('wrong');
+  });
+  if(i===q.c) {
+    triviaPoints++;
+    document.getElementById('triviaFeedback').textContent='Correct! ⭐';
+  } else {
+    document.getElementById('triviaFeedback').textContent='The answer was '+q.a[q.c]+'.';
+  }
+  document.getElementById('triviaScore').textContent='Score: '+triviaPoints;
+  document.getElementById('nextTrivia').style.display='inline-block';
+  document.getElementById('nextTrivia').textContent=triviaIndex===triviaData.length-1?'Finish game':'Next →';
+}
+function nextTrivia() {
+  if(triviaIndex===triviaData.length-1) {
+    document.getElementById('triviaQuestion').textContent='Game complete! 🎉';
+    document.getElementById('triviaAnswers').innerHTML='';
+    document.getElementById('triviaFeedback').textContent='Final score: '+triviaPoints+'/'+triviaData.length;
+    document.getElementById('nextTrivia').style.display='none';
+    document.getElementById('startTrivia').style.display='inline-block';
+    document.getElementById('startTrivia').textContent='Play again';
+    return;
+  }
+  triviaIndex++;
+  loadTrivia();
+}
+
+let grades=[];
+function addGrade() {
+  const input=document.getElementById('gradeInput');
+  const n=Number(input.value);
+  if(input.value===''||!Number.isFinite(n)||n<0||n>100)
+    return alert('Enter a grade between 0 and 100.');
+  grades.push(n);
+  input.value='';
+  renderGrades();
+}
+function renderGrades() {
+  document.getElementById('gradeList').textContent=grades.length?grades.map((g,i)=>(i+1)+'. '+g+'%').join('   |   '):'No grades added yet.';
+  const avg=grades.length?grades.reduce((a,b)=>a+b,0)/grades.length:null;
+  document.getElementById('average').textContent=avg===null?'--':avg.toFixed(1)+'%';
+}
+function clearGrades() {
+  grades=[];
+  renderGrades();
+}
+
+let remaining=25*60,timerInterval=null;
+function renderTimer() {
+  const m=Math.floor(remaining/60);
+  const s=remaining%60;
+  document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function startTimer() {
+  if(timerInterval!==null)return;
+  if(remaining<=0)remaining=25*60;
+  timerInterval=setInterval(()=>{
+    remaining--;
+    renderTimer();
+    if(remaining<=0) {
+      pauseTimer();
+      alert('Study session complete! Great work! 🎉');
+    }
+  },1000);
+}
+function pauseTimer() {
+  if(timerInterval!==null)clearInterval(timerInterval);
+  timerInterval=null;
+}
+function resetTimer() {
+  pauseTimer();
+  remaining=25*60;
+  renderTimer();
+}
+renderTimer();
+</script>
 </body>
 </html>
